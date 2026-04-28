@@ -1,0 +1,131 @@
+@startuml
+abstract class Vehicle{
+    # matricula: String
+    # midaVehicle: MidaVehicle
+
+
+    + getMatricula(): String
+    + getMidaVehicle(): MidaVehicle
+    + toString(): String
+    + equals(obj: Object): boolean
+}
+
+Class Motocicleta{
+    + Motocicleta(matricula: String)
+    + toString(): String
+}
+
+Class Camio{
+    + Camio(matricula: String)
+    + toString(): String
+}
+
+Class Cotxe{
+    + Cotxe(matricula: String)
+    + toString(): String
+}
+
+abstract Class PlaçaAparcament{
+    # numeroPlaça: int
+    # vechicleAparcat: Vehicle
+    # coordenada: Coordenada[]
+
+    + PlaçaAparcament(numeroPlaça: int, coordenada: Coordenada[])
+
+    + desaparcar(): void
+    + compatible(vehicle: Vehicle): boolean
+    + aparcar(vehicle: Vehicle): boolean
+    + getNumeroPlaça(): int
+    + isOcupat(): boolean
+    + getVechicleAparcat(): Vehicle
+    + getCoordenada(): Coordenada[]
+    + toString(): String
+}
+
+Class PlaçaCompacta{
+    + PlaçaCompacta(numeroPlaça: int, coordenada: Coordenada[])
+}
+
+Class PlaçaRegular{
+    
+    + PlaçaRegular(numeroPlaça: int, coordenada: Coordenada[])
+
+}
+
+Class PlaçaGran{
+    + PlaçaGran(numeroPlaça: int, coordenada: Coordenada[])
+}
+Class Coordenada{
+    - x: double
+    - y: double
+
+    + getX(): double
+    + getY(): double
+    + toString(): String
+}
+Motocicleta --|> Vehicle
+Camio --|> Vehicle
+Cotxe --|> Vehicle
+Vehicle "0.1" -- "0..1" PlaçaAparcament: aparcat
+Coordenada "*" -- PlaçaAparcament
+PlaçaGran --|> PlaçaAparcament
+PlaçaRegular --|> PlaçaAparcament
+PlaçaCompacta --|> PlaçaAparcament
+
+Class PlacesParking{
+    - places: ArrayList<PlaçaAparcament>
+    - tickets: ArrayList<Ticket>
+    {static} + PREU_MINUT: double
+
+    + PlacesParking()
+    + PlacesParking(places: ArrayList<PlaçaAparcament>)
+    + mostrarTotal(places: ArrayList<PlaçaAparcament>): void
+    + aparcar(vehicle: Vehicle): Ticket
+    + getTicket(numero: int): Ticket
+    + desaparcar(ticket: Ticket): double
+}
+
+Class Ticket{
+    - numero: int
+    - vehicle: Vehicle
+    - plaça: PlaçaAparcament
+    - entrada: LocalDateTime
+    - sortida: LocalDateTime
+    {static} - comptador: int
+
+    + Ticket(vehicle: Vehicle, plaça: PlaçaAparcament)
+    + getNumero(): int
+    + getVehicle(): Vehicle
+    + getPlaça(): PlaçaAparcament
+    + getEntrada(): LocalDateTime
+    + getSortida(): LocalDateTime
+    + setSortida(sortida: LocalDateTime): void
+    + minuts(): long
+}
+
+Class ParkingPOO{
+    + main(args: String[]): void
+}
+
+enum MidaVehicle{
+    PETIT
+    MITJA
+    GRAN
+}
+
+PlacesParking "1" -- "*" PlaçaAparcament
+PlacesParking "1" -- "*" Ticket
+Ticket "1" --> "1" Vehicle
+Ticket "1" --> "1" PlaçaAparcament
+
+ParkingPOO ..> PlacesParking
+ParkingPOO ..> PlaçaAparcament
+ParkingPOO ..> PlaçaRegular
+ParkingPOO ..> PlaçaCompacta
+ParkingPOO ..> Coordenada
+ParkingPOO ..> Motocicleta
+ParkingPOO ..> Cotxe
+ParkingPOO ..> Camio
+ParkingPOO ..> Vehicle
+ParkingPOO ..> Ticket
+@enduml
